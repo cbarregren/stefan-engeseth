@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stefan Engeseth – Keynote Speaker & Creative Futurist</title>
+  <meta name="description" content="Stefan Engeseth helps organisations move faster and think sharper. Keynote speaker, author of Sharkonomics and Homo Stupido, based in Stockholm.">
+
+  <!-- Tailwind via CDN (no build step needed) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black:  '#0f0f0f',
+              white:  '#f5f3ee',
+              accent: '#c8a96e', /* warm gold */
+              muted:  '#6b6560',
+            }
+          },
+          fontFamily: {
+            display: ['Georgia', 'Times New Roman', 'serif'],
+            body:    ['system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="bg-brand-black text-brand-white font-body">
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="fixed top-0 w-full z-50 bg-brand-black/90 backdrop-blur-sm border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="/" class="font-display text-lg tracking-wide">Stefan Engeseth</a>
+      <ul class="hidden md:flex gap-8 text-sm text-white/70">
+        <li><a href="speaking.html" class="hover:text-brand-accent transition-colors">Speaking</a></li>
+        <li><a href="consulting.html" class="hover:text-brand-accent transition-colors">Consulting</a></li>
+        <li><a href="books.html" class="hover:text-brand-accent transition-colors">Books</a></li>
+        <li><a href="blog.html" class="hover:text-brand-accent transition-colors">Blog</a></li>
+        <li><a href="contact.html" class="hover:text-brand-accent transition-colors">Contact</a></li>
+      </ul>
+      <!-- Mobile menu button -->
+      <button id="menu-btn" class="md:hidden text-white/70 hover:text-white" aria-label="Open menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-4 text-sm text-white/70">
+      <a href="speaking.html" class="hover:text-brand-accent">Speaking</a>
+      <a href="consulting.html" class="hover:text-brand-accent">Consulting</a>
+      <a href="books.html" class="hover:text-brand-accent">Books</a>
+      <a href="blog.html" class="hover:text-brand-accent">Blog</a>
+      <a href="contact.html" class="hover:text-brand-accent">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="min-h-screen flex items-center pt-20">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center py-24">
+      <div>
+        <p class="text-brand-accent text-sm tracking-widest uppercase mb-6">Keynote Speaker · Creative Futurist · Author</p>
+        <h1 class="font-display text-5xl md:text-6xl leading-tight mb-8">
+          Your organisation<br>is smarter than<br><em>it thinks.</em>
+        </h1>
+        <p class="text-white/60 text-lg leading-relaxed mb-10 max-w-md">
+          Stefan Engeseth challenges companies to move faster, think sharper,
+          and stop repeating the same expensive mistakes. Based in Stockholm.
+          Speaking worldwide.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="contact.html" class="bg-brand-accent text-brand-black px-8 py-3 text-sm font-medium tracking-wide hover:opacity-90 transition-opacity">
+            Book Stefan
+          </a>
+          <a href="speaking.html" class="border border-white/30 px-8 py-3 text-sm tracking-wide hover:border-brand-accent hover:text-brand-accent transition-colors">
+            See topics
+          </a>
+        </div>
+      </div>
+      <div class="relative">
+        <!-- Replace src with actual photo -->
+        <img src="images/stefan-profile.jpg"
+             alt="Stefan Engeseth"
+             class="w-full aspect-[3/4] object-cover object-top grayscale"
+             onerror="this.style.background='#1a1a1a'; this.removeAttribute('src')">
+        <!-- Accent line -->
+        <div class="absolute -bottom-4 -left-4 w-24 h-1 bg-brand-accent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SOCIAL PROOF BAR ── -->
+  <section class="border-y border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-center text-white/30 text-xs tracking-widest uppercase mb-6">Has shared the stage with</p>
+      <div class="flex flex-wrap justify-center gap-x-12 gap-y-4 text-white/50 text-sm font-display italic">
+        <span>Sir Richard Branson</span>
+        <span>Dame Anita Roddick</span>
+        <span>Prof. Philip Kotler</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURED QUOTE ── -->
+  <section class="py-24">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <p class="font-display text-2xl md:text-3xl leading-relaxed text-white/80 mb-8">
+        "To survive, companies have to behave like sharks –
+        if they don't keep moving they will drown."
+      </p>
+      <p class="text-brand-accent text-sm tracking-wide">Sir Richard Branson</p>
+    </div>
+  </section>
+
+  <!-- ── UPCOMING EVENTS ── -->
+  <section class="py-16 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="font-display text-2xl mb-10">Upcoming appearances</h2>
+      <div id="events-list" class="space-y-4">
+        <!-- Populated by js/events.js -->
+        <p class="text-white/40 text-sm">Loading events…</p>
+      </div>
+      <a href="speaking.html" class="inline-block mt-8 text-sm text-brand-accent hover:opacity-70 transition-opacity">
+        All speaking engagements →
+      </a>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS (featured only) ── -->
+  <section class="py-16 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="font-display text-2xl mb-10">What people say</h2>
+      <div id="testimonials-list" class="grid md:grid-cols-2 gap-6">
+        <!-- Populated by js/testimonials.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOOKS CTA ── -->
+  <section class="py-24 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+      <div>
+        <h2 class="font-display text-3xl mb-3">Five books. One thread.</h2>
+        <p class="text-white/50">From consumer power to human stupidity — the ideas that shape his talks.</p>
+      </div>
+      <a href="books.html" class="shrink-0 border border-white/30 px-8 py-3 text-sm tracking-wide hover:border-brand-accent hover:text-brand-accent transition-colors">
+        Explore the books
+      </a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="border-t border-white/10 py-12">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start gap-8 text-sm text-white/40">
+      <div>
+        <p class="font-display text-white/70 mb-2">Stefan Engeseth</p>
+        <p>Stockholm, Sweden</p>
+        <a href="mailto:stefan@stefanengeseth.com" class="hover:text-brand-accent transition-colors">
+          stefan@stefanengeseth.com
+        </a>
+      </div>
+      <div class="flex gap-8">
+        <a href="speaking.html" class="hover:text-white transition-colors">Speaking</a>
+        <a href="consulting.html" class="hover:text-white transition-colors">Consulting</a>
+        <a href="books.html" class="hover:text-white transition-colors">Books</a>
+        <a href="blog.html" class="hover:text-white transition-colors">Blog</a>
+      </div>
+      <p>© 2026 Stefan Engeseth</p>
+    </div>
+  </footer>
+
+  <script src="js/events.js"></script>
+  <script src="js/testimonials.js"></script>
+  <script>
+    // Mobile menu toggle
+    document.getElementById('menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

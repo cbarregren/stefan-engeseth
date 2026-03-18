@@ -1,0 +1,20 @@
+{
+  "testimonials": [
+    {
+      "quote": "Stefan doesn't just speak – he rewires how you see the market. One of the most energising keynotes we've ever had.",
+      "name": "Anna Lindqvist",
+      "role": "Chief Marketing Officer",
+      "company": "Volvo Group",
+      "category": "speaking",
+      "featured": true
+    },
+    {
+      "quote": "The Sharkonomics framework gave our leadership team a completely new language for strategy. Practical, provocative, and memorable.",
+      "name": "James Hartley",
+      "role": "CEO",
+      "company": "Hartley & Partners",
+      "category": "consulting",
+      "featured": true
+    }
+  ]
+}

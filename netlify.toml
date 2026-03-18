@@ -1,0 +1,45 @@
+# Netlify configuration
+# No build command needed — pure static files
+
+[build]
+  publish = "."
+
+# Redirect /admin to the CMS
+[[redirects]]
+  from = "/admin"
+  to   = "/admin/index.html"
+  status = 200
+
+# Pretty URLs: /speaking → /speaking.html
+[[redirects]]
+  from = "/speaking"
+  to   = "/speaking.html"
+  status = 200
+
+[[redirects]]
+  from = "/consulting"
+  to   = "/consulting.html"
+  status = 200
+
+[[redirects]]
+  from = "/books"
+  to   = "/books.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog"
+  to   = "/blog.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to   = "/contact.html"
+  status = 200
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"

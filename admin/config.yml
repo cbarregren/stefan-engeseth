@@ -1,0 +1,69 @@
+backend:
+  name: github
+  repo: cbarregren/stefan-engeseth
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+locale: "sv"
+
+collections:
+
+  # ── BLOGG ──────────────────────────────────────────────
+  - name: "blog"
+    label: "Blogg"
+    folder: "content/blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Titel",        name: "title",       widget: "string" }
+      - { label: "Publiceringsdatum", name: "date",   widget: "datetime" }
+      - { label: "Språk",        name: "lang",        widget: "select",
+          options: ["en", "sv"], default: "en" }
+      - { label: "Sammanfattning", name: "excerpt",   widget: "text",
+          hint: "Visas i blogglistan, max 2 meningar." }
+      - { label: "Omslagsbild",  name: "image",       widget: "image",
+          required: false }
+      - { label: "Innehåll",     name: "body",        widget: "markdown" }
+
+  # ── KOMMANDE FÖRELÄSNINGAR ─────────────────────────────
+  - name: "events"
+    label: "Kommande föreläsningar"
+    file: "content/events.json"
+    fields:
+      - label: "Evenemang"
+        name: "events"
+        widget: "list"
+        fields:
+          - { label: "Titel",    name: "title",       widget: "string" }
+          - { label: "Datum",    name: "date",        widget: "datetime" }
+          - { label: "Stad",     name: "city",        widget: "string" }
+          - { label: "Land",     name: "country",     widget: "string" }
+          - { label: "Publik",   name: "public",      widget: "boolean",
+              default: true,
+              hint: "Av = internt/privat event, visas inte på sidan." }
+          - { label: "Länk",     name: "url",         widget: "string",
+              required: false,
+              hint: "Länk till eventets sida om det finns en." }
+
+  # ── TESTIMONIALS ───────────────────────────────────────
+  - name: "testimonials"
+    label: "Citat och omdömen"
+    file: "content/testimonials.json"
+    fields:
+      - label: "Citat"
+        name: "testimonials"
+        widget: "list"
+        fields:
+          - { label: "Citat",    name: "quote",       widget: "text" }
+          - { label: "Namn",     name: "name",        widget: "string" }
+          - { label: "Roll/titel", name: "role",      widget: "string" }
+          - { label: "Företag",  name: "company",     widget: "string",
+              required: false }
+          - { label: "Kategori", name: "category",    widget: "select",
+              options: ["speaking", "consulting", "book"],
+              default: "speaking" }
+          - { label: "Framhävt", name: "featured",    widget: "boolean",
+              default: false,
+              hint: "Framhävda citat visas på startsidan." }

@@ -1,0 +1,57 @@
+/* ── Global overrides and custom styles ── */
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Subtle page fade-in */
+body {
+  animation: fadein 0.4s ease;
+}
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Underline accent on links within prose */
+.prose a {
+  color: #c8a96e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Blog card hover lift */
+.card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(200, 169, 110, 0.4);
+}
+
+/* Event row */
+.event-row {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+@media (max-width: 640px) {
+  .event-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+/* Testimonial card */
+.testimonial {
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 1.5rem;
+  transition: border-color 0.2s ease;
+}
+.testimonial:hover {
+  border-color: rgba(200, 169, 110, 0.3);
+}
